@@ -108,6 +108,13 @@ it('gives agents a parallel plan with an accurate critical path', function () {
     expect($plan)->toBeLessThan($firstStep);
 });
 
+it('states the required PHP version and sodium extension', function (string $uri) {
+    expect($this->get($uri)->getContent())
+        ->toContain('PHP 8.5 or newer')
+        ->toContain('`sodium`')
+        ->not->toContain('8.4');
+})->with(['/create.md', '/herd.md', '/orbit.md']);
+
 it('warns that composer dev never exits', function () {
     expect($this->get('/create.md')->getContent())
         ->toContain('It does not exit');

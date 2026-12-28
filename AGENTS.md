@@ -4,7 +4,7 @@ Laravel 13 + Launch Laravel + React 19 + Inertia v3 + VitePlus + Tailwind CSS v4
 
 ## Stack
 
-- **Backend**: Laravel 13, Launch Laravel, PHP 8.4+
+- **Backend**: Laravel 13.46+, Launch Laravel 0.4, PHP 8.5+ with the `sodium` extension
 - **Frontend**: React 19, TypeScript 7
 - **SPA bridge**: Inertia.js v3 with SSR
 - **Styling**: Tailwind CSS v4 with `tw-animate-css` and `shadcn/tailwind.css`

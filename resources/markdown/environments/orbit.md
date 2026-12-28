@@ -18,7 +18,8 @@ orbit instance:register my-app --path="$(pwd)" --root=public --php-version=8.5
 ```
 
 The command is idempotent and does not clone — it adopts the path you are already in. The kit
-requires PHP 8.4 or newer, so pass 8.4 or 8.5.
+requires PHP 8.5 or newer, so do not pass an older version. It also requires the `sodium` PHP
+extension, which Keyring needs for EdDSA passkeys: `php -m | grep sodium` must print `sodium`.
 
 If register reports that `--node` is required, this machine has no `orbit node:default`. Pass
 the local app-dev node explicitly — for example `--node=NMBP` on a node named `NMBP`. Do not

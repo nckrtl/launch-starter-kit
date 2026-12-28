@@ -6,6 +6,8 @@ This repository contains the reusable application starter only. The Launch marke
 
 ## Getting started
 
+You need PHP 8.5 or newer with the `sodium` extension, Composer 2 and Bun 1.3 or newer.
+
 ```bash
 composer create-project nckrtl/launch-starter-kit my-app
 cd my-app
@@ -73,7 +75,7 @@ environment addendum linked above instead.
 
 ## Stack
 
-- **Backend**: Laravel 13, Launch Laravel, PHP 8.4+
+- **Backend**: Laravel 13.46+, Launch Laravel 0.4, PHP 8.5+ with the `sodium` extension
 - **Frontend**: React 19, TypeScript 7
 - **SPA bridge**: Inertia.js v3 with SSR
 - **Styling**: Tailwind CSS v4 with shadcn base-nova style

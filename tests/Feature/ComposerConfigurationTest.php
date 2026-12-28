@@ -112,3 +112,61 @@ it('keeps the composer manifest installable from a public registry', function ()
         expect($constraint)->not->toContain('@dev', "{$package} must not use a @dev constraint");
     }
 });
+
+it('requires the PHP, Laravel and Launch Laravel versions that Keyring needs', function (): void {
+    $composer = json_decode(
+        File::get(base_path('composer.json')),
+        associative: true,
+        flags: JSON_THROW_ON_ERROR,
+    );
+
+    // launch-laravel 0.4 requires the other two, so these move together.
+    expect($composer['require'])
+        ->toMatchArray([
+            'php' => '^8.5',
+            'laravel/framework' => '^13.46',
+            'nckrtl/launch-laravel' => '^0.4',
+        ]);
+});
+
+it('locks the published Launch Laravel package', function (): void {
+    $lock = json_decode(
+        File::get(base_path('composer.lock')),
+        associative: true,
+        flags: JSON_THROW_ON_ERROR,
+    );
+
+    $package = collect($lock['packages'])->firstWhere('name', 'nckrtl/launch-laravel');
+
+    // Packagist adds the notification URL. A path or VCS repository leaves it out.
+    expect($package['version'])->toStartWith('v0.4.')
+        ->and($package['dist']['type'])->toBe('zip')
+        ->and($package['notification-url'] ?? null)->toBe('https://packagist.org/downloads/');
+});
+
+it('leaves Keyring to the Launch Laravel setups', function (): void {
+    $composer = json_decode(
+        File::get(base_path('composer.json')),
+        associative: true,
+        flags: JSON_THROW_ON_ERROR,
+    );
+    $package = json_decode(
+        File::get(base_path('package.json')),
+        associative: true,
+        flags: JSON_THROW_ON_ERROR,
+    );
+
+    // `launch:setup` installs both packages. The kit itself ships without authentication.
+    $names = array_keys(array_merge(
+        $composer['require'] ?? [],
+        $composer['require-dev'] ?? [],
+        $package['dependencies'] ?? [],
+        $package['devDependencies'] ?? [],
+    ));
+
+    expect(array_filter($names, fn (string $name): bool => str_contains($name, 'keyring')))->toBe([]);
+})->skip(
+    // This file ships with every new app, where `launch:setup` publishes the config.
+    fn (): bool => File::exists(config_path('keyring.php')),
+    'Keyring is installed in this application.',
+);
