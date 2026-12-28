@@ -9,14 +9,15 @@ competes with the one Herd already gave you.
 
 ## 1. Check the PHP version
 
-The kit requires PHP 8.4 or newer.
+The kit requires PHP 8.5 or newer with the `sodium` extension, which Keyring needs for EdDSA
+passkeys.
 
 ```bash
-herd use 8.4
+herd use 8.5
 ```
 
 That sets the global version for every site without an isolated version. Confirm with
-`php -v`.
+`php -v`, and check that `php -m | grep sodium` prints `sodium`.
 
 ## 2. Give the site a domain
 

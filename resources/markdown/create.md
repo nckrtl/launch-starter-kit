@@ -10,7 +10,7 @@ The steps below are the equivalent non-interactive path.
 
 | Layer            | Choice                                                         |
 | ---------------- | -------------------------------------------------------------- |
-| Backend          | Laravel 13, PHP 8.4+, `nckrtl/launch-laravel`                  |
+| Backend          | Laravel 13.46+, PHP 8.5+, `nckrtl/launch-laravel` 0.4          |
 | Frontend         | React 19, TypeScript                                           |
 | SPA bridge       | Inertia.js v3, SSR enabled                                     |
 | Styling          | Tailwind CSS v4 with `tw-animate-css`                          |
@@ -26,7 +26,8 @@ The steps below are the equivalent non-interactive path.
 Verify these before starting. If one is missing, stop and tell the user rather than
 guessing at a workaround.
 
-- PHP 8.4 or newer (`php -v`)
+- PHP 8.5 or newer (`php -v`)
+- The `sodium` PHP extension (`php -m | grep sodium`), which Keyring needs for EdDSA passkeys
 - Composer 2 (`composer -V`)
 - Bun 1.3 or newer (`bun -v`)
 - Optionally Orbit or Herd for local HTTPS domains
